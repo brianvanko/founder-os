@@ -4,14 +4,11 @@ config:
     - duration: 60
       arrivalRate: 35
       name: Medium load test
-  processor: ./processor.js
   variables:
     timeframes:
-      - DAILY
-      - WEEKLY
-      - MONTHLY
-      - QUARTERLY
-      - YEARLY
+      - ONE_YEAR
+      - THREE_YEAR
+      - TEN_YEAR
     categories:
       - Health
       - Career

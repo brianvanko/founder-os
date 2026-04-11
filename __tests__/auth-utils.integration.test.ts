@@ -10,6 +10,8 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
+  await prisma.document.deleteMany({ where: { user: { email: { contains: '@integration-test.com' } } } });
+  await prisma.user.deleteMany({ where: { email: { contains: '@integration-test.com' } } });
   await prisma.$disconnect();
 });
 

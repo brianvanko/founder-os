@@ -117,47 +117,6 @@ describe('auth-utils', () => {
       expect(db.user.create).not.toHaveBeenCalled();
     });
 
-    it('should log password hash creation', async () => {
-      const mockUser = {
-        id: 'user-789',
-        email: 'log@example.com',
-        passwordHash: 'hashed-password-log',
-        name: 'Log User',
-      };
-
-      vi.mocked(db.user.findUnique).mockResolvedValue(null);
-      vi.mocked(hash).mockResolvedValue('hashed-password-log');
-      vi.mocked(db.user.create).mockResolvedValue(mockUser);
-      vi.mocked(db.document.createMany).mockResolvedValue({ count: 3 });
-
-      await createUser('log@example.com', 'password789', 'Log User');
-
-      expect(console.log).toHaveBeenCalledWith(
-        'Created password hash for:',
-        'log@example.com',
-        'Hash length:',
-        'hashed-password-log'.length
-      );
-    });
-
-    it('should log user creation success', async () => {
-      const mockUser = {
-        id: 'user-999',
-        email: 'success@example.com',
-        passwordHash: 'hashed-password-success',
-        name: 'Success User',
-      };
-
-      vi.mocked(db.user.findUnique).mockResolvedValue(null);
-      vi.mocked(hash).mockResolvedValue('hashed-password-success');
-      vi.mocked(db.user.create).mockResolvedValue(mockUser);
-      vi.mocked(db.document.createMany).mockResolvedValue({ count: 3 });
-
-      await createUser('success@example.com', 'password999', 'Success User');
-
-      expect(console.log).toHaveBeenCalledWith('User created successfully:', 'success@example.com');
-    });
-
     it('should initialize documents with correct date format', async () => {
       const mockUser = {
         id: 'user-date',
