@@ -1,0 +1,55 @@
+config:
+  target: http://localhost:3000
+  phases:
+    - duration: 60
+      arrivalRate: 35
+      name: Medium load test
+  processor: ./processor.js
+  variables:
+    timeframes:
+      - DAILY
+      - WEEKLY
+      - MONTHLY
+      - QUARTERLY
+      - YEARLY
+    categories:
+      - Health
+      - Career
+      - Finance
+      - Personal
+      - Business
+    statuses:
+      - NOT_STARTED
+      - IN_PROGRESS
+      - COMPLETED
+scenarios:
+  - name: Create and retrieve goals
+    weight: 70
+    flow:
+      - post:
+          url: /api/goals
+          json:
+            timeframe: '{{ $randomPick(timeframes) }}'
+            title: Test Goal {{ $randomString() }}
+            category: '{{ $randomPick(categories) }}'
+            content:
+              description: Load test goal
+              metrics: []
+            status: '{{ $randomPick(statuses) }}'
+            progress: '{{ $randomNumber(0, 100) }}'
+          headers:
+            Content-Type: application/json
+          capture:
+            - json: $.id
+              as: goalId
+      - get:
+          url: /api/goals
+          headers:
+            Content-Type: application/json
+  - name: Get goals by timeframe
+    weight: 30
+    flow:
+      - get:
+          url: /api/goals?timeframe={{ $randomPick(timeframes) }}
+          headers:
+            Content-Type: application/json
