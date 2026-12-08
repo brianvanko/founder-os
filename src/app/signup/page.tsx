@@ -149,6 +149,14 @@ export default function SignupPage() {
                 Sign in
               </Link>
             </p>
+            <p className="text-sm text-slate-600 mt-2">
+              <Link
+                href="/terms"
+                className="text-slate-900 font-medium hover:underline"
+              >
+                Terms of Service
+              </Link>
+            </p>
           </div>
         </div>
 
