@@ -116,6 +116,14 @@ export default function LoginPage() {
                 Create one
               </Link>
             </p>
+            <p className="text-sm text-slate-600 mt-2">
+              <Link
+                href="/contact"
+                className="text-slate-900 font-medium hover:underline"
+              >
+                Contact
+              </Link>
+            </p>
           </div>
         </div>
       </div>
